@@ -14,6 +14,17 @@ The pipeline joins water and sewer billing lines without double-counting usage, 
 
 SQL enforces one row per order, handles multiple reviews and item rows, and ranks lanes by late volume, rate, and severity. The next step is to split waiting time before carrier handoff from time in transit before assigning a cause.
 
+## Browse the code on GitHub
+
+| Project | Python | SQL |
+| --- | --- | --- |
+| NYCHA Water Billing Lab | [water_billing.py](water_billing.py) | [monthly.sql](monthly.sql) |
+| Olist Delivery Promise Audit | [analyze.py](analyze.py) | [eligible.sql](eligible.sql) |
+
+These copies make the main code easy to review without unzipping anything.
+To run either project with its expected folder layout, tests, and example data,
+[download the complete source ZIP](https://raw.githubusercontent.com/karthik1006/data-analytics-portfolio/main/Karthikeya_Toleti_Data_Portfolio.zip).
+
 ## Run locally
 
 Unzip the bundle. Each project includes a README, Python and SQL source, reproducible output, and tests. Python 3.10+ is enough; no paid services required. The NYCHA example ships with a public data sample. The Olist project uses the original company dataset ZIP linked above; only aggregates are included here.
