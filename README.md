@@ -1,11 +1,21 @@
 # Karthikeya Toleti | Data & Analytics Portfolio
 
-SQL and Python projects built around real operational questions and public data.
+Two reproducible SQL and Python projects for operational decisions. [Download both projects, source code, and tests](Karthikeya_Toleti_Data_Portfolio.zip).
 
-| Project | Question | What to look at |
-| --- | --- | --- |
-| [NYCHA Water Billing Lab](water-billing-lab/) | Why did the bill fall when daily use rose? | Bill-line SQL, matched-meter validation, and a reproducible open-data example. |
-| [Olist Delivery Promise Audit](olist-delivery-lab/) | Which shipping lane should an operations team investigate first? | Order-grain SQL, review deduplication, lane prioritization, and historical results. |
+## NYCHA Water Billing Lab
 
-Both projects run locally with Python and SQLite. Each project has setup steps,
-results, and data tradeoffs. GitHub Actions runs both offline test suites.
+**Why did the bill fall while daily water use rose?** For South Jamaica II, billed charges fell from $61,212.35 in April 2025 to $58,185.15 in May. The same 17 meters had shorter billing windows (29–30 days versus 32). Billed volume fell, but the sum of the meters’ daily usage rose from 151.66 to 156.40 HCF/day. Six water readings in each month were estimated, so a lower bill by itself isn’t evidence of conservation.
+
+The pipeline joins water and sewer billing lines without double-counting usage, checks meter coverage, and exposes source bill IDs. It refuses comparisons when days, charges, or coverage are unreliable. Built from [public NYCHA data](https://data.cityofnewyork.us/d/66be-66yr), inspired by my Louisiana Tech graduate work.
+
+## Olist Delivery Promise Audit
+
+**Which delivery lane would I investigate first?** Historical data from [Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) points to São Paulo sellers shipping to Rio de Janeiro: 1,147 of 8,048 eligible single-seller deliveries were late, including 761 at least seven days late. In the full delivered-order analysis, 62.42% of reviewed late orders received 1–2 stars versus 9.27% of reviewed on-time orders. That is an association, not a causal estimate.
+
+SQL enforces one row per order, handles multiple reviews and item rows, and ranks lanes by late volume, rate, and severity. The next step is to split waiting time before carrier handoff from time in transit before assigning a cause.
+
+## Run locally
+
+Unzip the bundle. Each project includes a README, Python and SQL source, reproducible output, and tests. Python 3.10+ is enough; no paid services required. The NYCHA example ships with a public data sample. The Olist project uses the original company dataset ZIP linked above; only aggregates are included here.
+
+15 offline tests cover the two projects.
