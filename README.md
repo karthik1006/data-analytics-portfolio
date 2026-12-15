@@ -30,3 +30,20 @@ To run either project with its expected folder layout, tests, and example data,
 Unzip the bundle. Each project includes a README, Python and SQL source, reproducible output, and tests. Python 3.10+ is enough; no paid services required. The NYCHA example ships with a public data sample. The Olist project uses the original company dataset ZIP linked above; only aggregates are included here.
 
 15 offline tests cover the two projects.
+
+
+## Academic Projects
+
+These case studies summarize my coursework and individual contributions. The original notebooks, datasets, and team code are not included in this repository.
+
+### Credit Card Fraud Detection
+
+**Question:** Can transaction data distinguish fraudulent card activity from legitimate transactions?
+
+I prepared and transformed transaction records with SQL and Python in Jupyter, then trained and evaluated two classifiers: logistic regression and random forest. This was an academic modeling project, not a deployed fraud-monitoring system.
+
+### Hospital Management System
+
+**Goal:** Prepare manually maintained patient and staff records for integration into a team-built hospital management system.
+
+My contribution was data preparation and validation. I cleaned and transformed the records in Python, handled outliers, and checked the prepared data before integration. No patient or staff records are included here.
